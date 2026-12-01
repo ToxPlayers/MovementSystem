@@ -10,7 +10,7 @@ namespace MovementSys
         public GroundedCaster Grounded => Handler.Grounded;
         public bool IsGrounded => Grounded.IsGrounded;
         public float HandlerSpeedMult => Handler.SpeedMultiplier;
-        public IMovementInput Input => Handler.Input;
+        public MovementInputBase Input => Handler.Input;
         public Rigidbody Rb => Handler.Rb;
         public Transform Tf => Handler.Rb.transform;
         public Vector3 MoveRawInput => Handler.MoveRawInput;

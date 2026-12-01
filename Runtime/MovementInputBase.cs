@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 namespace MovementSys
 {
-    public interface IMovementInput {
+    public abstract class MovementInputBase : MonoBehaviour {
         public abstract bool IsSprint();
         public abstract bool IsDodge();
         public abstract bool IsBrake();

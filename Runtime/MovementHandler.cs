@@ -1,8 +1,7 @@
 ﻿using Sirenix.OdinInspector; 
 using System;
 using System.Collections; 
-using System.Collections.Generic;
-using TNRD;
+using System.Collections.Generic; 
 using UnityEngine; 
 namespace MovementSys
 { 
@@ -15,10 +14,11 @@ namespace MovementSys
         [field: SerializeReference] public StatValue SpeedMultiplier { get; private set; } = new StatValue(1f);
         [field: SerializeField, GetChild, Required] public GroundedCaster Grounded { get; private set; }
         [field: SerializeField, Get, Required] public Rigidbody Rb { get; private set; }
-        [SerializeField, PropertyOrder(-10), Required] SerializableInterface<IMovementInput> _input;
-        public IMovementInput Input { get => _input.Value; private set => _input.Value = value; }
+        [SerializeField, PropertyOrder(-10), Required] MovementInputBase _input;
+        public MovementInputBase Input { get => _input; private set => _input = value; }
         private void OnValidate() {
-            Input ??= GetComponent<IMovementInput>();
+            if(!Input)
+                Input = GetComponent<MovementInputBase>();
         }
         protected virtual void Awake()
         {
